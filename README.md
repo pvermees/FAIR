@@ -12,9 +12,9 @@ geochronology.
 
 3. ["Too good to be true: underdispersion in geochronology"](underdispersion) by Vermeesch, P. (2026) *Geochronology*, 8, 723-739, doi: 10.5194/gchron-8-723-2026.
 
-4. ["Prolonged evolution of an intra-oceanic island arc: The ~60 Myr record of Central Cuba"](Hu_26) by H. Hu et al., *GSA Bulletin* (in press) 
+4. ["Apatite U-Pb geochronology and geochemistry of the Ighir Amellal-Tanna Izem monzogabbro (Moroccan Meseta): Implications for early Variscan magmatism"](El_Haouiti_26): by El Haouiti et al. (2026) *Journal of African Earth Sciences* 28:106378.
 
-5. ["Apatite U-Pb geochronology and geochemistry of the Ighir Amellal-Tanna Izem monzogabbro (Moroccan Meseta): Implications for early Variscan magmatism"](El_Haouiti_26): by El Haouiti et al. (2026) *Journal of African Earth Sciences* 28:106378.
+5. ["Prolonged evolution of an intra-oceanic island arc: The ~60 Myr record of Central Cuba"](Hu_26) by H. Hu et al., *GSA Bulletin* (in press) 
 
 6. ["Unmixing detrital age distributions: a direct solution"](unmix) by Vermeesch, P. (2026) *G-cubed* (in review).
 

@@ -1,9 +1,6 @@
-# Azizi26
+# "Apatite U-Pb geochronology and geochemistry of the Ighir Amellal-Tanna Izem monzogabbro (Moroccan Meseta): Implications for early Variscan magmatism"
 
-FAIR apatite U-Pb data for two monzodiorites in "Apatite U-Pb
-Geochronology of Quartz Monzodiorite in the Moroccan Central Massif
-(Ighir Amellal-Tanna Izem Area): Implications for Pb-Zn-Cu and Sb
-Mineralization." by Azizi et al. (in review)
+FAIR apatite U-Pb data for two monzodiorites in the Journal of African Earth Sciences (2026, 28:106378)
 
 ## Contents
 

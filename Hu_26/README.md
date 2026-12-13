@@ -1,6 +1,6 @@
-# Hu25
+# "Prolonged evolution of an intra-oceanic island arc: The ~60 Myr record of Central Cuba"
 
-FAIR apatite U-Pb data for "Prolonged evolution of an intra-oceanic island arc: The ~60 Myr record of Central Cuba" by Hu et al. (in review)
+FAIR apatite U-Pb data for the GSAB paper by Hu et al. (in press)
 
 ## Contents
 
