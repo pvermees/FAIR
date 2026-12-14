@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.10)  28 NOV 2026 11:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.10)  13 DEC 2026 12:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -284,6 +284,8 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring OFF on input line 6.
+
+(./paper.out) (./paper.out)
 \@outlinefile=\write3
 \openout3 = `paper.out'.
 
@@ -299,59 +301,59 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 113.
+(Font)              <7> on input line 116.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 113.
+(Font)              <5> on input line 116.
 
 
 [2]
-<algorithm.pdf, id=102, 578.16pt x 361.35pt>
+<algorithm.pdf, id=116, 578.16pt x 361.35pt>
 File: algorithm.pdf Graphic file (type pdf)
 <use algorithm.pdf>
-Package pdftex.def Info: algorithm.pdf  used on input line 209.
+Package pdftex.def Info: algorithm.pdf  used on input line 211.
 (pdftex.def)             Requested size: 352.31625pt x 220.19711pt.
 
 
 Package caption Warning: \setcaptiontype
-(caption)                outside box or environment on input line 210.
+(caption)                outside box or environment on input line 212.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 219.
+(caption)                particular \caption on input line 221.
 See the caption package documentation for explanation.
 
 
 
 [3 <./algorithm.pdf>]
-<bootstrap.pdf, id=121, 289.08pt x 289.08pt>
+<bootstrap.pdf, id=135, 289.08pt x 289.08pt>
 File: bootstrap.pdf Graphic file (type pdf)
 <use bootstrap.pdf>
-Package pdftex.def Info: bootstrap.pdf  used on input line 239.
+Package pdftex.def Info: bootstrap.pdf  used on input line 241.
 (pdftex.def)             Requested size: 187.89914pt x 187.89977pt.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 247.
+(caption)                particular \caption on input line 249.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (2.2222pt too wide) in paragraph at lines 238--250
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 240--252
 $[]$ $[]$ 
  []
 
-<Sickmann.pdf, id=139, 361.35pt x 505.89pt>
+<Sickmann.pdf, id=153, 361.35pt x 505.89pt>
 File: Sickmann.pdf Graphic file (type pdf)
 <use Sickmann.pdf>
-Package pdftex.def Info: Sickmann.pdf  used on input line 294.
+Package pdftex.def Info: Sickmann.pdf  used on input line 296.
 (pdftex.def)             Requested size: 234.8775pt x 328.8323pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 301.
+(caption)                particular \caption on input line 303.
 See the caption package documentation for explanation.
 
 
-Overfull \hbox (2.2222pt too wide) in paragraph at lines 293--304
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 295--306
 $[]$ $[]$ 
  []
 
@@ -368,24 +370,17 @@ $[]$ $[]$
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-Package rerunfilecheck Warning: File `paper.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `paper.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  37FBCCB705533EB7FF15C47F79F05A03;729.
+Package rerunfilecheck Info: File `paper.out' has not changed.
+(rerunfilecheck)             Checksum: 37FBCCB705533EB7FF15C47F79F05A03;729.
  ) 
 Here is how much of TeX's memory you used:
- 10529 strings out of 473197
- 168174 string characters out of 5718604
- 582516 words of memory out of 5000000
- 33655 multiletter control sequences out of 15000+600000
+ 10545 strings out of 473197
+ 168431 string characters out of 5718604
+ 582545 words of memory out of 5000000
+ 33666 multiletter control sequences out of 15000+600000
  564542 words of font info for 56 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 69i,9n,79p,794b,558s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 69i,9n,79p,794b,554s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texli
@@ -402,10 +397,10 @@ are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on paper.pdf (7 pages, 334091 bytes).
+Output written on paper.pdf (7 pages, 336333 bytes).
 PDF statistics:
- 279 PDF objects out of 1000 (max. 8388607)
- 224 compressed objects within 3 object streams
- 35 named destinations out of 1000 (max. 500000)
- 16 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 300 PDF objects out of 1000 (max. 8388607)
+ 245 compressed objects within 3 object streams
+ 36 named destinations out of 1000 (max. 500000)
+ 56 words of extra memory for PDF output out of 10000 (max. 10000000)
 

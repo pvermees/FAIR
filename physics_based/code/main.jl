@@ -28,4 +28,7 @@ savefig(joinpath(output_dir, "Neptune.pdf"))
 include("internochron.jl")
 savefig(joinpath(output_dir, "internochron.pdf"))
 
+include("pooled_internochrons.jl")
+savefig(joinpath(output_dir, "pooled_internochrons.pdf"))
+
 TUI(logbook="LuHf.log")
