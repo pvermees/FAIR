@@ -28,22 +28,23 @@ composition.  The formulation remains instrument-agnostic and can be
 routinely adapted to both single-collector and multicollector
 acquisition strategies.
 
-The new approach accommodates both homogeneous reference materials and
-heterogeneous standards defined by isochrons, enabling robust
-treatment of challenging chronometers such as Lu--Hf, Rb--Sr, Re--Os
-and common-Pb-bearing U--Pb systems. It also yields sweep-by-sweep
-atomic abundance estimates, supports physically consistent invertible
-ratio averaging, and enables internal isochron regression without
-subjective selection of flat signal windows.  Applications to real
-Rb--Sr, U--Pb, Re--Os and Lu--Hf datasets demonstrate accurate
-recovery of reference compositions, effective correction of complex
-interferences, and improved precision relative to conventional
-ratio-based approaches. We implement the method in \texttt{KJ}, an
-open-source \texttt{Julia} package with both scripting and text-based
-interfaces. By linking raw measurements, data reduction logic and
-outputs in transparent workflows, this approach advances FAIR
-geochronology with significant potential benefits to the integrity,
-consistency and shelf life of geochronological data.
+The new approach accommodates both homogeneous and heterogeneous
+reference materials (the latter defined by isochrons), enabling robust
+treatment of alpha and beta chronometers alike, including Lu--Hf,
+Rb--Sr, Re--Os and common-Pb-bearing U--Pb systems. It also yields
+sweep-by-sweep atomic abundance estimates, supports physically
+consistent invertible ratio averaging, and enables internal isochron
+regression without subjective selection of flat signal windows.
+Applications to real Rb--Sr, U--Pb, Re--Os and Lu--Hf datasets
+demonstrate accurate recovery of reference compositions, effective
+correction of complex interferences, and improved accuracy and
+precision relative to conventional ratio-based approaches. We
+implement the method in \texttt{KJ}, an open-source \texttt{Julia}
+package with both scripting and text-based interfaces. By linking raw
+measurements, data reduction logic and outputs in transparent
+workflows, this approach advances FAIR geochronology with significant
+potential benefits to the integrity, consistency and shelf life of
+geochronological data.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -106,27 +107,90 @@ that fits the raw mass spectrometer data of reference materials of
 known age. The model is based on the fundamental equations that govern
 geochronological systems, including the fundamental age equation and
 isochrons.  The model parameters are determined without averaging,
-interpolating, or forming taking ratios of raw signals. Because the
+interpolating, or calculating ratios of raw signals. Because the
 fundamental age equation is rooted in physics, we call our new
-approach a `physics-based' algorithm. \medskip
+approach a `physics-based' algorithm 
+(Section~\ref{sec:definitions} and \ref{sec:PD}). \medskip
 
 Besides solving the non-invertibility and dwell-time dependency
 problems, the physics-based algorithm solves several other problems
-too. It naturally acccounts for the presence of non-radiogenic
-(a.k.a. `inherited', `common' or `initial') daughter nuclides in the
-sample. This makes the method ideally suited for
-`\textbeta-chronometers' such as Lu--Hf, Rb--Sr or Re--Os. It also
-naturally accommodates U--Pb geochronology of apatite, titanite,
-carbonates and other mineral phases that lack purely radiogenic
-reference materials. Although the new method offers the greatest
-advantages for these `challenging' chronometric systems, it is equally
-applicable to zircon dating, which is comparably straightforward
-thanks to the availability of isotopically homogeneous and concordant
-reference materials. Because the new method works with the raw data,
-it produces isotopic ratio estimates for each mass spectrometer sweep,
-which can be used for mapping and depth profiling. A particularly
-promising application is the creation of `internal isochrons' for
-detrital geochronology.
+too. It naturally accounts for the presence of non-radiogenic
+(a.k.a. `inherited', `common' or `initial') daughter nuclides in
+isochronous reference materials (Section~\ref{sec:line}). This makes
+the method ideally suited for `\textbeta-chronometers' such as Lu--Hf,
+Rb--Sr, K--Ca or Re--Os. It also naturally accommodates U--Pb
+geochronology of apatite, titanite, carbonates and other mineral
+phases that lack purely radiogenic reference materials
+(Section~\ref{sec:U-Pb}).\medskip
+
+The physics-based paradigm predicts the measured mass spectrometer
+signal intensities using linear systems of equations that easily
+accommodate parameters quantifying complexities such as pulse/analog
+cutoffs (Section~\ref{sec:PA}), multiple primary reference materials
+(Section~\ref{sec:multiple-standards}), interferences
+(Section~\ref{sec:interferences}) and mass-dependent isotope
+fractionation (Section~\ref{sec:bias}). Once the model parameters have
+been calibrated to the reference materials, they can be applied to the
+samples (Section~\ref{sec:atomic}). This results in estimates of the
+atomic abundances of $P$, $D$ and $d$ for each mass spectrometer
+sweep. These time-resolved estimates can be used to create maps, or
+averaged to extract geochronological information.\medskip
+
+Post-processing of atomic abundance estimates can be done using the
+same two treatments as for the reference materials. Isotopically
+homogeneous samples can be averaged using a similar linear system of
+equations as the calibration of homogeneous reference materials
+(Section~\ref{sec:averaging-sweeps}). Isotopically heterogeneous
+samples can be averaged by a linear system of equations that is
+similar to the calibraiton of isochronous reference materials. The
+second algorithm represents an entirely new approach to internal
+isochron regression (Section~\ref{sec:internal-isochron}).\medskip
+
+The ability to naturally handle isochronous samples and standards
+represents the greatest advantage by the physics-based
+algorithm. Whereas traditional averaging of isotopic ratios into means
+with uncertainty ellipses works well for isotope dilution solution
+mass spectrometry, it is intrinsically incompatible with the
+time-resolved data obtained by in-situ geochronology. The
+three-dimensional sweep-by-sweep internal isochron regression method
+presented in this paper represents a `natural' solution to this
+problem.\medskip
+
+Like any data reduction method, the parameters of the physics-based
+data reduction algorithm are associated with statistical uncertainty,
+which can be estimated using standard maximum likelihood theory.
+Although the parameter uncertainties are straightforward to estimate,
+propagating them into the samples data is not.
+Section~\ref{sec:systematic-uncertainties} explains that calibration
+uncertainties are neither purely random nor purely systematic, but can
+be captured by propagating the full covariance matrix of a mass
+spectrometer session.\medskip
+
+The different aspects of the algorithm are illustrated with examples
+using the Rb--Sr (Section~\ref{sec:RbSr-example}), carbonate U--Pb
+(Section~\ref{sec:UPb-example}), Re--Os
+(Section~\ref{sec:ReOs-example}), multicollector zircon U--Pb
+(Section~\ref{sec:multicollector-example}), and Lu--Hf geochronology
+(Section~\ref{sec:LuHf-example}). Section~\ref{sec:accuracy-test}
+applies the physics-based data reduction method to a long LA-ICP-MS/MS
+session comprising six garnet Lu--Hf isochrons. We show that some of
+the laser spots in this session exhibit isochronous heterogeneity,
+which renders their averaged isotopic compositions inaccurate and
+overdispersed. Combining the spots to form a pooled internal isochron
+solves this problem.\medskip
+
+The physics-based algorithm was implemented in a new Julia package
+called \texttt{KJ}
+(Section~\ref{sec:KJ}). Figures~\ref{fig:MDC}--\ref{fig:internochron}
+and \ref{fig:pooled-internochron} were entirely generated by
+\texttt{KJ} \citep{vermeeschKJ}. Figure~\ref{fig:LuHf} post-processes
+\texttt{KJ}'s output with \texttt{IsoplotR} \citep{vermeesch2018c}.
+Both \texttt{KJ} and \texttt{IsoplotR} are free software (released
+under the GPL-3 license), which promote FAIR \citep[Findable,
+  Accessible, Interoperable and Reusable,][]{wilkinson2016}
+science. To emphasise this point, all the raw data and code to
+reproduce this paper are shared on \texttt{GitHub}
+\citep{vermeeschFAIRv2}.
 
 \section{Definitions}\label{sec:definitions}
 
@@ -188,9 +252,9 @@ notation:
 
 This section will introduce the physics-based data reduction paradigm
 in several steps, gradually building up the complexity. The model
-consists of some parameters that are fitted to mass spectrometer
-measurements of matrix matched reference materials with known isotopic
-composition.  In the simplest case, these isotopic compositions are
+consists of parameters that are fitted to mass spectrometer
+measurements of matrix-matched reference materials with known isotopic
+compositions.  In the simplest case, these isotopic compositions are
 homogeneous, which means that the relative proportions of $P$, $D$ and
 $d$ are constant (Section~\ref{sec:point}). This assumption can be
 relaxed by allowing the true $P/D$ and $d/D$ ratios to vary along an
@@ -245,7 +309,7 @@ steps:
   \item Determine the mass bias correction $m_D^b(t_i)$, as discussed
     in Section~\ref{sec:bias}. For now, we will assume that there is
     no mass bias, so that $m_D^b(t_i) = 1$;
-  \item Given $n$ time resolved sets of mass spectrometer measurements
+  \item Given $n$ time-resolved sets of mass spectrometer measurements
     made at times $t_i$ for $1\leq{i}\leq{n}$, estimate $D(t_i)$,
     $f(t_i)$ and $h(t_i-t_0)$ by minimising the error-weighted sum of
     the squared residuals $\epsilon_p(t_i)$, $\epsilon_b(t_i)$ and
@@ -357,6 +421,17 @@ $\{\partial{SS}/\partial{D(t_i)}=0,\partial{SS}/\partial{P(t_i)}=0\}$
 has a direct solution for any given set of parameters
 $\alpha_{j,\ast}$ for $1\leq{j}\leq{n(\ast)}$ with $\ast\in\{f,h\}$.
 
+This approach highlights an important advantage of the new algorithm
+over traditional approaches using an isotopically homogeneous primary
+reference material (commonly a glass with certified isotopic
+compositions) to quantify the elemental fractionation and a second
+matrix-matched reference material to correct the P/D ratio for matrix
+effects \cite{glorie2024a}. The new algorithm directly calibrates the
+analytical session to an isochronous reference material, that ideally
+is matrix-matched, simultaneously reducing down-hole fractionation
+miss-match between reference materials and samples and consequently
+improving both accuracy and precision.
+
 \subsection{U--Pb dating}\label{sec:U-Pb}
 
 The new method can be applied to U--Pb dating after a small
@@ -387,23 +462,23 @@ Equation~\ref{eq:isochroncalibration}. Minimising Equation~\ref{eq:SS}
  follows the same procedure as before.\medskip
 
 The physics-based data reduction approach is ideally suited for U--Pb
-dating of minerals such as apatite, rutile or calcite which nearly
+dating of minerals such as apatite, rutile or calcite, which nearly
 always contain a prominent non-radiogenic component. Conventional data
 reduction of such `impure' materials is usually done in a two-step
 procedure, in which the drift-corrected data are first projected onto
 the concordia line to remove the non-radiogenic component, and the
 projected data are then corrected for fractionation between U and Pb
 \citep{chew2014}. The physics-based procedure is simpler, and
-naturally accounts for the presence of the inherited Pb-component.
+naturally accounts for the presence of the inherited Pb-component. Given there is no projection / subtraction, there is also no uncertainty propagation required on such operation.
 
-\subsection{Pulse/Analog calibration}
+\subsection{Pulse/Analog calibration\label{sec:PA}}
 
 Single collector ICP-MS instruments operate in two modes.  Low
 intensity ion beams are measured in `pulse' mode, in which the whole
 secondary electron multiplier is used to amplify the signal.  High
 intensity ion beams are measured in `analog' mode, in which only the
 first dynode is used for ion detection. The intercalibration of these
-two modes is not always perfect, and may drift over time
+two modes is not straight-forward, and may drift over time
 \citep{glorie2024}. The physics-based algorithm can be modified to
 capture this drift on a sweep-by-sweep basis, by splitting the drift
 correction into two parts. For example, using a polynomial formulation
@@ -421,10 +496,11 @@ $\alpha_{j,a}[P_m(t_i)] = 0$ if $P_m[t_i] < c$. To determine both
 $\alpha_{j,p}$ and $\alpha_{j,a}$, it is useful to measure reference
 materials that ensure both pulse and analog mode are fully and
 independently calibrated. This may require using different laser
-settings for the same standard, or different standards of variable
+settings (e.g. beam size or repetition rate) for the same reference material, 
+or different zones / grains in a given reference material of variable
 parent concentration.
 
-\subsection{Using multiple primary reference materials}
+\subsection{Using multiple primary reference materials}\label{sec:multiple-standards}
 
 Elemental fractionation corrections of LA-ICP-MS data require at least
 one primary reference material to determine the parameters
@@ -448,7 +524,7 @@ primary reference materials can be particularly useful in detrital
 studies exhibiting a wide range of $P/D$ ratios. Calibration tends to
 work best when the isotopic composition of the sample is similar to
 that of the reference material. To cover both young and old grains in
-a detrital study, it is beneficial to include both a young and and old
+a detrital study, it is beneficial to include both a young and an old
 reference material in the calibration. Of course, it is even more
 important to leave a secondary reference material to assess the
 accuracy of the results \citep{horstwood2016}.
@@ -458,7 +534,7 @@ accuracy of the results \citep{horstwood2016}.
 So far we have assumed that $p$, $b$ and $D$ can be measured free of
 interferences, so that $I_p(t_i)=I_b(t_i)=I_D(t_i)=0$. This assumption
 is generally valid for $\alpha$-geochronometers (U--Pb, Sm--Nd), but
-not for $\beta$-chronometers such as Rb--Sr, Lu--Hf or Re--Os. A
+not for $\beta$-chronometers such as Lu--Hf or Re--Os. A
 distinction can be made between two types of interferences:
 poly-isotopic interferences that can be corrected by proxy isotopes
 (Section~\ref{sec:poly-interferences}), and mono-isotopic
@@ -467,27 +543,27 @@ interferences that can be correced by proxy elements
 
 \subsection{Poly-isotopic interferences}\label{sec:poly-interferences}
 
-$\beta$-chronometry is characterised by a perfect isobaric
+$\beta$-chronometry is characterised by an isobaric
 interference between the parent and daughter nuclides.  The addition
-of a chemical reaction cell to the beam path of a mass spectrometer
+of a chemical reaction gas into the beam path of a mass spectrometer
 can greatly reduce this interference by the turning atomic ions of the
 daughter into molecular ions of different mass \citep{zack2016}.
-However, the separation is not complete, as some parent ions may also
+However, the separation may not be complete, as some parent ions may also
 react in the cell to form a molecular ion that interferes with the
-daughter. Occasionally, there are other elements that have isobaric
+daughter. Occasionally, there are other elements that also have isobaric
 isotopes with the parent of daughter of a chronometer. Most
 interferences can be corrected by measuring a proxy isotope of the
 interfering nuclide. For example:
 
 \begin{enumerate}
 \item The reaction products of ${}^{176}$Lu and ${}^{176}$Yb interfere
-  with those of $^{176}$Hf but can be corrected by monitoring
-  ${}^{175}$Lu and ${}^{171}$Yb, respectively;
+  with those of $^{176}$Hf but can be corrected by monitoring another (abundant) non-radioactive isotope of the same elements, such as
+  ${}^{175}$Lu and ${}^{171}$Yb, respectively \cite{simpson2021};
 \item The reaction products of ${}^{187}$Re interfere with those of
-  ${}^{187}$Os but can be corrected by monitoring ${}^{185}$Re;
+  ${}^{187}$Os but can be corrected by monitoring ${}^{185}$Re \cite{hogmalm2019};
 \item The reaction products of ${}^{138}$La and ${}^{138}$Ce interfere
   with those of $^{138}$Ba but can be corrected by monitoring
-  ${}^{139}$La and ${}^{140}$Ce, respectively.
+  ${}^{139}$La and ${}^{140}$Ce, respectively \cite{glorie2025}.
 \end{enumerate}
 
 Let $X$ be the ion of interest, $Y$ the interfering ion, and $Z$ its
@@ -507,7 +583,7 @@ proxy, then the interference correction can be written as
   \label{eq:poly-interference}
 \end{equation}
 
-$Y/Z$ can be obtained from the IUPAC tables isotopic abundance and
+$Y/Z$ can be obtained from the IUPAC tables of isotopic abundances and
 $m^{Y}_{Z}(t_i)$ is the (time-dependent) mass bias, which can be
 ignored (by setting $m^{Y}_{Z}(t_i)=1$) for now, but will be further
 discussed in Section~\ref{sec:bias}.
@@ -515,7 +591,7 @@ discussed in Section~\ref{sec:bias}.
 \subsection{Mono-isotopic interferences}\label{sec:mono-interferences}
 
 The procedure of Section~\ref{sec:poly-interferences} is only
-applicable to elements that have at least two stable isotopes. This is
+applicable to elements that have at least one other stable isotope in addition to the interfering species. This is
 true for most interferences, but not for all. For example, Tm
 interferes (as \textsuperscript{169}Tm\textsuperscript{16}O) with
 \textsuperscript{185}Re, but does not have any proxy isotopes.
@@ -634,7 +710,7 @@ exponential fractionation law (Equation~\ref{eq:exponential-law}), the
 $n(b)$ parameters can also be found from any other pair of isotopes
 (e.g., $X$ and $Z$) of the same element.
 
-\section{Atomic abundances}
+\section{Atomic abundances}\label{sec:atomic}
 
 Once the model parameters ($\alpha_{j,p}, \alpha_{j,D}, \alpha_{j,b}$
 for $1\leq{j}\leq{n(\beta)}$ and $\alpha_{j,\ast}$ for
@@ -660,7 +736,7 @@ are irrelevant. Only the \emph{relative} amounts matter.  They are
 proportional to the atomic abundances of the parent, daughter and
 sister nuclides, respectively. Equation~\ref{eq:PDdhat} produces one
 set of these values per mass spectrometer cycle. This output is
-directly useful for imaging purposes, when the laser has been used in
+directly useful for laser-ablation imaging purposes, when the laser has been used in
 rastering mode. However, most applications require that the sweeps are
 combined per spot or line before the combined data are subjected to
 isochron regression, probability density estimation or weighted
@@ -727,7 +803,9 @@ on a given sample record a single date (e.g. in undisturbed igneous
 settings), these averages can be combined with other analyses of the
 same sample to form isochrons, weighted means etc.\medskip
 
-In sedimentary provenance studies, however, it is generally not
+However, this methods should only be applied when the d/D ratio is relatively constant within uncertainty. When the ablated crysals are strongly compositionally zoned with variable d/D ratios, an internal isochron is required.
+
+Furthermore, in sedimentary provenance studies, it is generally not
 possible to assume that all aliquots of a sample share the same
 radiogenic and inherited components.  In these settings, it is
 customary to infer the radiogenic end-member composition by assuming
@@ -780,7 +858,7 @@ on the concordia line. The concordia age intercept must be obtained
 separately by determining the intersection of the concordia line and
 the mixing line between $(0,\hat{y}_0)$ and $(\hat{x}_0,0)$.
 
-\section{Systematic uncertainties}\label{sec:systematic-uncertaintiesn}
+\section{Systematic uncertainties}\label{sec:systematic-uncertainties}
 
 TODO
 
@@ -791,6 +869,7 @@ workflow with real world examples. The supplementary information
 contains all the data and code required to reproduce these examples.
 
 \subsection{Rb--Sr by LA-ICP-MS/MS}
+\label{sec:RbSr-example}
 
 Figure~\ref{fig:MDC} illustrates the isochron-based calibration
 procedure (Section~\ref{sec:line}) with a single suite of Rb--Sr
@@ -843,6 +922,7 @@ original scale of measurements, as shown in Figures~\ref{fig:MDC}a)
 and \ref{fig:MDC}b).
 
 \subsection{Carbonate U--Pb by single collector LA-ICP-MS}
+\label{sec:UPb-example}
 
 Figure~\ref{fig:U-Pb} illustrates the isochron-based U--Pb calibration
 method for WC-1 calcite \citep{roberts2017}. WC-1 is a reference
@@ -867,6 +947,7 @@ ratios of these are shown as circles in Figure~\ref{fig:U-Pb}a). The
 circle in both panels for reference.
 
 \subsection{Re--Os dating by LA-ICP-MS/MS}
+\label{sec:ReOs-example}
 
 Figure~\ref{fig:Re-Os} illustrates the data reduction workflow of
 in-situ Re--Os geochronology by LA-ICP-MS/MS, which requires several
@@ -911,6 +992,7 @@ molybdenite as a primary reference material with
 $x=22.372\,\pm\,0.042~(1\,\sigma)$ and $y=0$ \citep{tamblyn2024}.
 
 \subsection{Zircon U-Pb by multicollector LA-ICP-MS}
+\label{sec:multicollector-example}
 
 Figure~\ref{fig:Neptune} demonstrates the ratio averaging algorithm of
 Section~\ref{sec:averaging-sweeps} using a U--Pb dataset that was
@@ -950,6 +1032,7 @@ that this estimate is more precise than that of the heuristic
 alternatives.
 
 \subsection{Lu--Hf dating by internal isochron regression}
+\label{sec:LuHf-example}
 
 The internal isochron regression method of
 Section~\ref{sec:internal-isochron} is illustrated with a Lu--Hf
@@ -980,10 +1063,63 @@ d''/\hat{y}_0 + P''/\hat{x}_0$), shown as black circles in
 Figures~\ref{fig:internochron}c) and \ref{fig:internochron}d).\medskip
 
 \subsection{Accuracy test}
+\label{sec:accuracy-test}
 
-Hier kunnen we een aantal inverse isochronen en concordia-diagramma's
-tonen om te bewijzen dat \texttt{KJ} accuraat is. Kun jij daarvoor
-zorgen?  Ik ben moe :-)
+We include a garnet Lu-Hf dataset, acquired at Adelaide Microscopy on
+an Agilent 8900x MS/MS, connected to a RESOlution-LR ArF excimer
+(193\,nm) laser ablation system. A gas mixture of NH\textsubscript{3}
+(10\%) in He was used in the reaction-cell of the mass spectrometer to
+promote high-order reaction products of Hf, while minimising
+equivalent Lu and Yb reaction products. Consequently, mass-shifted
+(+82\,amu) reaction products of \textsuperscript{176+82}Hf and
+\textsuperscript{178+82}Hf were analysed free from isobaric
+interferences. \textsuperscript{177}Hf was calculated from
+\textsuperscript{178}Hf, assuming natural
+abundances. \textsuperscript{175}Lu was measured on-mass as a proxy
+for \textsuperscript{176}Lu \citep{simpson2021}. The laser fluence and
+repetition rate were set at approximately 3.5\,J\,cm$^{-2}$ and 10\,Hz
+across the analytical session. The circular laser beam diameter was
+set at sample-specific values, ranging between 30\,\textmu{m} (to keep
+NIST610 glass in Pulse mode) and 173\,\textmu{m} (to have sufficient
+counts on the low-Lu garnets such as GWA-1 and GWA-2). The analytical
+session includes a range of garnet Lu-Hf reference materials that are
+used in the community. \medskip
+
+H\"ogsbo garnet is sourced from a pegmatite quarry in Gothenburg
+(Sweden) with a reference columbite U-Pb date of 1029$\pm$1.7\,Ma
+\cite{romer1996}. Garnets are generally mm to cm scale with highly
+variable Lu concentrations (up to 700
+\textmu{g}\,g\textsuperscript{-1}). BP (also known as BP-1) stands for
+Black Point garnet, which comes from a boudin in a granulite-facies
+gneiss in the Yorke Peninsula (South Australia). Garnets are cm-scale
+and rich in Lu (30-70 \textmu{g}\,g\textsuperscript{-1} in cores). The
+reference age is defined by a monazite U-Pb date of 1745$\pm$14\,Ma
+and a multi-session Lu--Hf isochron date of 1740$\pm$7\,Ma
+\cite{glorie2024}. GWA-1 and GWA-2 garnets are described in detail in
+\cite{ribeiro2024} and have isotope dilution Lu-Hf dates of
+1267.0$\pm$\,3.0\,Ma and 934.7$\pm$\,1.4\,Ma, respectively. Heftetjern
+garnets are sub-cm in size and come from the T{\o}rdal pegmatite swarm
+in Norway and are strongly enriched in Lu (up to wt\% concentrations)
+with an in-situ Lu--Hf reference date of 930.3$\pm$1.4\,Ma
+\cite{glorie2024}. Lastly, an ancient garnet sample from the Pilbara
+Craton (labeled Pilbara) is included, purely to illustrate the
+effectiveness of the method across timescales. The expected garnet
+date is between ca. 3.5 and ca. 3.6 Ga based on zircon U-Pb dates from
+similar rocks \cite{wiemer2018}.\medskip
+
+The garnet Lu-Hf isotopes were directly calibrated for Lu/Hf
+fractionation to Hogsbo (Section \ref{sec:line}, using the in-built
+Pulse / Analog calibration function (Section \ref{sec:PA}) in KJ
+(Section \ref{sec:KJ}). NIST-610 glass was only applied for mass-bias
+calibration of the Hf/Hf ratio (Section \ref{sec:bias}). The results
+are presented as unanchored inverse isochrons in Figure\ref{fig:LuHf},
+plotted in IsoplotR \cite{vermeesch2018c}. However, as noted in
+Section \ref{sec:internal-isochron}, the internal isochron algorithm
+is better suited to calculate isochrons for samples with internally
+variable d/D ratios. Pooled internal isochrons are presented to
+illustate this statement.\medskip
+
+The inverse isochron dates in Figure \ref{fig:LuHf} are accurate within uncertainty for BP and GWA-2 . For GWA-1 and Heftjetjern, however, the 2$\sigma$\,uncertainties on the inverse isochron date do not overlap with those for the reference Lu--Hf ages. Moreover, the MSWD of the regression is the highest for those two samples (X and Y, respectively; Figure \ref{fig:LuHf}). The analyses for GWA-1 and Heftjetjern have the largest internal variation in d/D ratios [ILLUSTRATE], and, therefore, condensing such data to uncertainty ellipses creates inaccuracy and overdisperion. Instead, when a pooled internal isochron is used, the resulting Lu-Hf dates of 1256$\pm$15 Ma (2$\sigma$)\ for GWA-1 and 931$\pm$2 Ma are accurate and, most importantly, the MSWD of the fit is reduced to X and Y. This example clearly illustrates the necessity to use internal isochron regression to calculate dates for analyses with strong internal isotopic variability. 
 
 \section{Implementation in \texttt{KJ}}\label{sec:KJ}
 
@@ -993,16 +1129,16 @@ existing data reduction software. We have therefore implemented them
 in an entirely new data reduction platform. \texttt{KJ} is free and
 open software, written in \texttt{Julia} \citep{bezanson2017} that
 provides functions for U--Pb, Rb--Sr, Lu--Hf, Re--Os and K--Ca
-geochronology.  Other methods such as La--Ba will be added
+geochronology. Other methods such as La--Ba and Sm--Nd will be added
 later. \texttt{KJ} also includes basic functionality to calculate
-chemical concentrations and produce compositional maps.\medskip
+chemical concentrations and produce compositional, isotope ratio and age maps.\medskip
 
 There are currently two ways to use \texttt{KJ}, with a third one
 being under development:
 \begin{enumerate}
 \item{A command line API (application programming interface)}
 \item{A text-based user interface (TUI)}
-\item{A graphical user interface (GUI)}
+\item{A graphical user interface (GUI)} (under development)
 \end{enumerate}
   
 The API can be used to create \texttt{Julia} scripts to process mass
@@ -1067,7 +1203,7 @@ This prints the following selection menu at the console:
 r: Read data files[*]
 m: Specify the method[*]
 t: Tabulate the samples
-v: View and adjust each sample
+v: View time-resolved data
 i: Interferences
 f: Fractionation[*]
 b: Mass bias
@@ -1082,7 +1218,7 @@ x: Exit
 ?: Help
 \end{verbatim}
 
-Compulsory steps are marked by an asterisk (\texttt{[*]}). To read the
+Compulsory steps are marked by an asterisk (\texttt{[*]}). Note that Mass bias is currently not marked as a compulsory step prior to processing, but is strongly recommended to ensure accurate initial (d/D) ratio calculations. To read the
 mass spectrometer data into \texttt{KJ}, simply type `\texttt{r}' at
 the console and proceed; for contextual help, type `\texttt{?}' and so
 forth. All the keystrokes in a \texttt{KJ} TUI session can be saved in
@@ -1092,8 +1228,8 @@ and reproducible overview of the data reduction workflow, including
 the choice of selection windows (dotted lines in
 Figures~\ref{fig:MDC}c, \ref{fig:U-Pb}b and \ref{fig:internochron}a).
 Log files can be shared with other geochronologists, along with the
-raw data files, thereby providing fully FAIR \citep[Findable,
-  Accessible, Interoperable and Reproducible;][]{wilkinson2016} access
+raw data files, thereby enabling full interoperability and reproducibility in line with the FAIR \citep[Findable,
+  Accessible, Interoperable and Reproducible;][]{wilkinson2016} principles for accessing
 to geochronological data.
 \medskip
 
@@ -1101,7 +1237,7 @@ In addition to the API and TUI, we are also developing a GUI to make
 the \texttt{KJ} user experience more similar to existing, proprietary
 software packages. This GUI will also be written in \texttt{Julia},
 using the \texttt{Makie} framework \citep{danisch2021}, but will be
-released as a separate package. This clean separation between the main
+released as a separate open-source package. This clean separation between the main
 calculation engine and the GUI follows \texttt{IsoplotR}'s design
 philosopy \citep{vermeesch2018c}.  It keeps the main package lean
 whilst allowing alternative user interfaces to be developed by third
@@ -1156,18 +1292,18 @@ the inherited and radiogenic end-member compositions of a beta-decay
 system from a single set of time-resolved mass spectrometer data,
 without the need to divide the data into subsets prior to conventional
 isochron regression. Figure~\ref{fig:internochron} demonstrated this
-approach using a single LA-ICP-MS/MS transect across a garnet crystal.
+approach using a single LA-ICP-MS/MS transect across a garnet crystal and Figure [X] illustrates that a pooled internal isochron is a more accurate method to calculate dates compared to a conventional isochron regression when there is significant isotopic variability within laser analyses .
 The same approach could also be applied to raster layouts. Pairing the
-internal regression algorith with unsupervised machine learning
+internal regression algorithm with unsupervised machine learning
 methods such as principal component analysis could potentially yield
 multiple isochrons from a single time-resolved mass spectrum.\medskip
 
-Although this paper has focussed on LA-ICP-MS, the physics-based data
+Although this paper has focussed on LA-ICP-MS(/MS), the physics-based data
 reduction paradigm is equally applicable to other types of mass
 spectrometers such as thermal ionisation, secondary ion and noble gas
 mass spectrometry. Of course, different types of mass spectrometry
 involve different types of physics, such as isotope dilution, neutron
-irradiation and so forth.\medskip
+irradiation, etc.\medskip
 
 The introduction of a new `data driven' data reduction paradigm
 provides an opportunity to bring geochronology into the realm of FAIR
@@ -1191,14 +1327,13 @@ relatively small tables of isotopic ratio estimates. Any potential
 biases that may affect these estimates (such as the difference between
 the Tera-Wasserburg and Wetherill ratio averages of
 Figure~\ref{fig:Neptune}d) cannot be undone. Releasing the raw data
-along with free and open data reduction software changes this.  Should
+along with free and open data reduction software provides a practical solution to this problem. Should
 the physics-based methods implemented in \texttt{KJ} be updated in the
 future, or replaced by another paradigm, then those future changes
 could be applied to the old data retrospectively.  This significantly
 improves the `shelf life' of mass spectrometer data.\medskip
 
-Third, FAIR data processing software facilitates higher order meta
-analyses that combine datasets from different
+Third, FAIR data processing software facilitates higher order meta-analyses that combine datasets from different
 laboratories. Inter-laboratory comparison studies reveal systematic
 differences between isotopic ratio estimates obtained by different
 data reduction packages \citep{horstwood2016}.  This poses problems
@@ -1209,8 +1344,8 @@ random uncertainty and benefit the precision of the results.
 
 \section{Acknowledgments}
 
-This research has been supported by the Natural Environment Research
-Council (grant no. NE/T001518/1), awarded to Pieter Vermeesch.  The
+This research has been supported by an Australian Research Council Discovery Project (DP 260104272) and the Natural Environment Research
+Council (grant no. NE/T001518/1).  The
 Neptune dataset of Figure~\ref{fig:Neptune} was provided by Hugo
 Moreira (Portsmouth).
 
@@ -1292,6 +1427,20 @@ Moreira (Portsmouth).
     predicted (black) atomic abundances of the daughter ($\hat{D}$),
     parent ($\hat{P}$) and sister ($\hat{d}$) isotopes.}
   \label{fig:internochron}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.7\linewidth]{figures/LuHf.pdf}
+  \caption{Inverse Lu--Hf isochrons of five garnet samples.}
+  \label{fig:LuHf}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pooled_internochrons.pdf}
+  \caption{Pooled internal isochron for GWA-1.}
+  \label{fig:pooled-internochron}
 \end{figure}
 
 \end{document}

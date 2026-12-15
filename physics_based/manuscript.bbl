@@ -1,0 +1,318 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Berglund and Wieser(2011)]{berglund2011}
+Berglund, M. and Wieser, M.~E.
+\newblock {Isotopic compositions of the elements 2009 (IUPAC Technical
+  Report)}.
+\newblock \emph{Pure and applied chemistry}, 83\penalty0 (2):\penalty0
+  397--410, 2011.
+
+\bibitem[Bevan et~al.(2021)Bevan, Coath, Lewis, Schwieters, Lloyd, Craig,
+  Wehrs, and Elliott]{bevan2021}
+Bevan, D., Coath, C.~D., Lewis, J., Schwieters, J., Lloyd, N., Craig, G.,
+  Wehrs, H., and Elliott, T.
+\newblock {In situ Rb--Sr dating by collision cell, multicollection
+  inductively-coupled plasma mass-spectrometry with pre-cell
+  mass-filter,(CC-MC-ICPMS/MS)}.
+\newblock \emph{Journal of analytical atomic spectrometry}, 36\penalty0
+  (5):\penalty0 917--931, 2021.
+
+\bibitem[Bezanson et~al.(2017)Bezanson, Edelman, Karpinski, and
+  Shah]{bezanson2017}
+Bezanson, J., Edelman, A., Karpinski, S., and Shah, V.~B.
+\newblock {Julia: A fresh approach to numerical computing}.
+\newblock \emph{SIAM review}, 59\penalty0 (1):\penalty0 65--98, 2017.
+
+\bibitem[Chew et~al.(2011)Chew, Sylvester, and Tubrett]{chew2011}
+Chew, D.~M., Sylvester, P.~J., and Tubrett, M.~N.
+\newblock {U--Pb and Th--Pb dating of apatite by LA-ICPMS}.
+\newblock \emph{Chemical Geology}, 280\penalty0 (1):\penalty0 200--216, 2011.
+
+\bibitem[Chew et~al.(2014)Chew, Petrus, and Kamber]{chew2014}
+Chew, D., Petrus, J., and Kamber, B.
+\newblock {U--Pb LA--ICPMS dating using accessory mineral standards with
+  variable common Pb}.
+\newblock \emph{Chemical Geology}, 363:\penalty0 185--199, 2014.
+
+\bibitem[Cox et~al.(2020)Cox, Hemming, and Tootell]{cox2020}
+Cox, S.~E., Hemming, S.~R., and Tootell, D.
+\newblock {The Isotopx NGX and ATONA Faraday amplifiers}.
+\newblock \emph{Geochronology}, 2\penalty0 (2):\penalty0 231--243, 2020.
+
+\bibitem[Danisch and Krumbiegel(2021)]{danisch2021}
+Danisch, S. and Krumbiegel, J.
+\newblock {Makie. jl: Flexible high-performance data visualization for Julia}.
+\newblock \emph{Journal of open source software}, 6\penalty0 (65):\penalty0
+  3349, 2021.
+
+\bibitem[Fisher et~al.(2010)Fisher, Longerich, Jackson, and
+  Hanchar]{fisher2010}
+Fisher, C.~M., Longerich, H.~P., Jackson, S.~E., and Hanchar, J.~M.
+\newblock {Data acquisition and calculation of U--Pb isotopic analyses using
+  laser ablation (single collector) inductively coupled plasma mass
+  spectrometry}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 25\penalty0
+  (12):\penalty0 1905--1920, 2010.
+
+\bibitem[Gilbert et~al.(2013)Gilbert, Danyushevsky, Robinson,
+  Wohlgemuth-Ueberwasser, Pearson, Savard, Norman, and Hanley]{gilbert2013}
+Gilbert, S., Danyushevsky, L., Robinson, P., Wohlgemuth-Ueberwasser, C.,
+  Pearson, N., Savard, D., Norman, M., and Hanley, J.
+\newblock {A Comparative Study of Five Reference Materials and the Lombard
+  Meteorite for the Determination of the Platinum-Group Elements and Gold by
+  LA-ICP-MS}.
+\newblock \emph{Geostandards and Geoanalytical Research}, 37\penalty0
+  (1):\penalty0 51--64, 2013.
+\newblock \doi{https://doi.org/10.1111/j.1751-908X.2012.00170.x}.
+\newblock URL
+  \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1751-908X.2012.00170.x}.
+
+\bibitem[Glorie and Gilbert(2025)]{glorie2025}
+Glorie, S. and Gilbert, S.~E.
+\newblock {In situ La--Ba geochronology by LA-ICP-MS/MS: A new method to
+  rapidly date LREE-rich minerals}.
+\newblock \emph{Chemical Geology}, page 123045, 2025.
+
+\bibitem[Glorie et~al.(2024{\natexlab{a}})Glorie, Gilbert, Hand, and
+  Lloyd]{glorie2024a}
+Glorie, S., Gilbert, S.~E., Hand, M., and Lloyd, J.~C.
+\newblock {Calibration methods for laser ablation Rb--Sr geochronology:
+  comparisons and recommendation based on NIST glass and natural reference
+  materials}.
+\newblock \emph{Geochronology}, 6\penalty0 (1):\penalty0 21--36,
+  2024{\natexlab{a}}.
+
+\bibitem[Glorie et~al.(2024{\natexlab{b}})Glorie, Simpson, Gilbert, Hand, and
+  M{\"u}ller]{glorie2024}
+Glorie, S., Simpson, A., Gilbert, S.~E., Hand, M., and M{\"u}ller, A.~B.
+\newblock {Testing the reproducibility of in situ Lu--Hf dating using Lu-rich
+  garnet from the T{\o}rdal pegmatites, southern Norway}.
+\newblock \emph{Chemical Geology}, 653:\penalty0 122038, 2024{\natexlab{b}}.
+
+\bibitem[Hogmalm et~al.(2019)Hogmalm, Dahlgren, Fridolfsson, and
+  Zack]{hogmalm2019}
+Hogmalm, K.~J., Dahlgren, I., Fridolfsson, I., and Zack, T.
+\newblock {First in situ Re--Os dating of molybdenite by LA-ICP-MS/MS}.
+\newblock \emph{Mineralium Deposita}, 54\penalty0 (6):\penalty0 821--828, 2019.
+
+\bibitem[Horstwood et~al.(2016)Horstwood, Ko{\v{s}}ler, Gehrels, Jackson,
+  McLean, Paton, Pearson, Sircombe, Sylvester, Vermeesch,
+  et~al.]{horstwood2016}
+Horstwood, M.~S., Ko{\v{s}}ler, J., Gehrels, G., Jackson, S.~E., McLean, N.~M.,
+  Paton, C., Pearson, N.~J., Sircombe, K., Sylvester, P., Vermeesch, P., et~al.
+\newblock {Community-Derived Standards for LA-ICP-MS U-(Th-) Pb
+  Geochronology--Uncertainty Propagation, Age Interpretation and Data
+  Reporting}.
+\newblock \emph{Geostandards and Geoanalytical Research}, 40\penalty0
+  (3):\penalty0 311--332, 2016.
+
+\bibitem[Jochum et~al.(2011)Jochum, Weis, Stoll, Kuzmin, Yang, Raczek, Jacob,
+  Stracke, Birbaum, Frick, G\"{u}nther, and Enzweiler]{jochum2011}
+Jochum, K.~P., Weis, U., Stoll, B., Kuzmin, D., Yang, Q., Raczek, I., Jacob,
+  D.~E., Stracke, A., Birbaum, K., Frick, D.~a., G\"{u}nther, D., and
+  Enzweiler, J.
+\newblock {Determination of Reference Values for NIST SRM 610-617 Glasses
+  Following ISO Guidelines}.
+\newblock \emph{Geostandards and Geoanalytical Research}, 35\penalty0
+  (4):\penalty0 397--429, December 2011.
+\newblock ISSN 16394488.
+\newblock \doi{10.1111/j.1751-908X.2011.00120.x}.
+
+\bibitem[Li and Vermeesch(2021)]{li2021}
+Li, Y. and Vermeesch, P.
+\newblock {Inverse isochron regression for Re--Os, K--Ca and other
+  chronometers}.
+\newblock \emph{Geochronology}, 3\penalty0 (2):\penalty0 415--420, 2021.
+
+\bibitem[{Ludwig}(1998)]{ludwig1998}
+{Ludwig}, K.~R.
+\newblock {On the treatment of concordant uranium-lead ages}.
+\newblock \emph{Geochimica et Cosmochimica Acta}, 62:\penalty0 665--676, 1998.
+\newblock \doi{10.1016/S0016-7037(98)00059-3}.
+
+\bibitem[McLean et~al.(2016)McLean, Bowring, and Gehrels]{mclean2016}
+McLean, N.~M., Bowring, J.~F., and Gehrels, G.
+\newblock {Algorithms and software for U-Pb geochronology by LA-ICPMS}.
+\newblock \emph{Geochemistry, Geophysics, Geosystems}, 17\penalty0
+  (7):\penalty0 2480--2496, 2016.
+
+\bibitem[M{\"u}ller et~al.(2009)M{\"u}ller, Shelley, Miller, and
+  Broude]{muller2009}
+M{\"u}ller, W., Shelley, M., Miller, P., and Broude, S.
+\newblock {Initial performance metrics of a new custom-designed ArF excimer
+  LA-ICPMS system coupled to a two-volume laser-ablation cell}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 24\penalty0
+  (2):\penalty0 209--214, 2009.
+
+\bibitem[Paton et~al.(2011)Paton, Hellstrom, Paul, Woodhead, and
+  Hergt]{paton2011}
+Paton, C., Hellstrom, J., Paul, B., Woodhead, J., and Hergt, J.
+\newblock {Iolite: Freeware for the visualisation and processing of mass
+  spectrometric data}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 26\penalty0
+  (12):\penalty0 2508--2518, 2011.
+
+\bibitem[Redaa et~al.(2021)Redaa, Farka{\v{s}}, Gilbert, Collins, Wade,
+  L{\"o}hr, Zack, and Garbe-Sch{\"o}nberg]{redaa2021}
+Redaa, A., Farka{\v{s}}, J., Gilbert, S., Collins, A.~S., Wade, B., L{\"o}hr,
+  S., Zack, T., and Garbe-Sch{\"o}nberg, D.
+\newblock Assessment of elemental fractionation and matrix effects during in
+  situ Rb--Sr dating of phlogopite by LA-ICP-MS/MS: implications for the
+  accuracy and precision of mineral ages.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 36\penalty0
+  (2):\penalty0 322--344, 2021.
+
+\bibitem[Ribeiro et~al.(2024)Ribeiro, Kirkland, Smit, Musiyachenko, Korhonen,
+  Evans, Rankenburg, McDonald, Glorie, Gilbert, et~al.]{ribeiro2024}
+Ribeiro, B.~V., Kirkland, C.~L., Smit, M., Musiyachenko, K., Korhonen, F.~J.,
+  Evans, N.~J., Rankenburg, K., McDonald, B.~J., Glorie, S., Gilbert, S.~E.,
+  et~al.
+\newblock {Garnet Reference Materials for In Situ Lu-Hf Geochronology}.
+\newblock \emph{Geostandards and Geoanalytical Research}, 48\penalty0
+  (4):\penalty0 887--908, 2024.
+
+\bibitem[Roberts et~al.(2017)Roberts, Rasbury, Parrish, Smith, Horstwood, and
+  Condon]{roberts2017}
+Roberts, N.~M., Rasbury, E.~T., Parrish, R.~R., Smith, C.~J., Horstwood, M.~S.,
+  and Condon, D.~J.
+\newblock {A calcite reference material for LA-ICP-MS U-Pb geochronology}.
+\newblock \emph{Geochemistry, Geophysics, Geosystems}, 18\penalty0
+  (7):\penalty0 2807--2814, 2017.
+
+\bibitem[Romer and Smeds(1996)]{romer1996}
+Romer, R.~L. and Smeds, S.-A.
+\newblock {U-Pb columbite ages of pegmatites from Sveconorwegian terranes in
+  southwestern Sweden}.
+\newblock \emph{Precambrian Research}, 76\penalty0 (1-2):\penalty0 15 -- 30,
+  1996.
+\newblock \doi{10.1016/0301-9268(95)00023-2}.
+
+\bibitem[Simpson et~al.(2021)Simpson, Gilbert, Tamblyn, Hand, Spandler,
+  Gillespie, Nixon, and Glorie]{simpson2021}
+Simpson, A., Gilbert, S., Tamblyn, R., Hand, M., Spandler, C., Gillespie, J.,
+  Nixon, A., and Glorie, S.
+\newblock {In-situ Lu-Hf geochronology of garnet, apatite and xenotime by
+  LA-ICP-MS/MS}.
+\newblock \emph{Chemical Geology}, 577:\penalty0 120299, 2021.
+
+\bibitem[Simpson et~al.(2024)Simpson, Glorie, Gilbert, Tamblyn, and
+  Gadd]{simpson2024}
+Simpson, A., Glorie, S., Gilbert, S., Tamblyn, R., and Gadd, M.~G.
+\newblock {LA-ICP-Q-MS/MS Re--Os geochronology: A comparison of N$_2$O and
+  CH$_4$ reaction gases}.
+\newblock \emph{Chemical Geology}, 670:\penalty0 122384, 2024.
+\newblock ISSN 0009-2541.
+\newblock \doi{https://doi.org/10.1016/j.chemgeo.2024.122384}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0009254124004649}.
+
+\bibitem[Sylvester and Ghaderi(1997)]{sylvester1997}
+Sylvester, P.~J. and Ghaderi, M.
+\newblock {Trace element analysis of scheelite by excimer laser
+  ablation-inductively coupled plasma-mass spectrometry (ELA-ICP-MS) using a
+  synthetic silicate glass standard}.
+\newblock \emph{Chemical Geology}, 141\penalty0 (1-2):\penalty0 49--65, 1997.
+
+\bibitem[Szymanowski and Schoene(2020)]{szymanowski2020}
+Szymanowski, D. and Schoene, B.
+\newblock {U--Pb ID-TIMS geochronology using ATONA amplifiers}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 35\penalty0
+  (6):\penalty0 1207--1216, 2020.
+
+\bibitem[Tamblyn et~al.(2024)Tamblyn, Gilbert, Glorie, Spandler, Simpson, Hand,
+  Hasterok, Ware, and Tessalina]{tamblyn2024}
+Tamblyn, R., Gilbert, S., Glorie, S., Spandler, C., Simpson, A., Hand, M.,
+  Hasterok, D., Ware, B., and Tessalina, S.
+\newblock {Molybdenite Reference Materials for In Situ LA-ICP-MS/MS Re-Os
+  Geochronology}.
+\newblock \emph{Geostandards and Geoanalytical Research}, 48\penalty0
+  (2):\penalty0 393--410, 2024.
+\newblock \doi{https://doi.org/10.1111/ggr.12550}.
+\newblock URL \url{https://onlinelibrary.wiley.com/doi/abs/10.1111/ggr.12550}.
+
+\bibitem[Ulianov et~al.(2012)Ulianov, M{\"u}ntener, Schaltegger, and
+  Bussy]{ulianov2012}
+Ulianov, A., M{\"u}ntener, O., Schaltegger, U., and Bussy, F.
+\newblock {The data treatment dependent variability of U--Pb zircon ages
+  obtained using mono-collector, sector field, laser ablation ICPMS}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 27\penalty0
+  (4):\penalty0 663--676, 2012.
+
+\bibitem[Van~Malderen et~al.(2016)Van~Malderen, Managh, Sharp, and
+  Vanhaecke]{vanmalderen2016}
+Van~Malderen, S.~J., Managh, A.~J., Sharp, B.~L., and Vanhaecke, F.
+\newblock {Recent developments in the design of rapid response cells for laser
+  ablation-inductively coupled plasma-mass spectrometry and their impact on
+  bioimaging applications}.
+\newblock \emph{Journal of Analytical Atomic Spectrometry}, 31\penalty0
+  (2):\penalty0 423--439, 2016.
+
+\bibitem[Vermeesch(2018)]{vermeesch2018c}
+Vermeesch, P.
+\newblock {\texttt{IsoplotR}: a free and open toolbox for geochronology}.
+\newblock \emph{Geoscience Frontiers}, 9:\penalty0 1479--1493, 2018.
+\newblock \doi{10.1016/j.gsf.2018.04.001}.
+
+\bibitem[Vermeesch(2022)]{vermeesch2022}
+Vermeesch, P.
+\newblock {An algorithm for U--Pb geochronology by secondary ion mass
+  spectrometry}.
+\newblock \emph{Geochronology}, 4\penalty0 (2):\penalty0 561--576, 2022.
+
+\bibitem[Vermeesch(2026{\natexlab{a}})]{vermeeschFAIRv2}
+Vermeesch, P.
+\newblock {A physics-based algorithm for geochronology by LA-ICP-MS}.
+\newblock \emph{{GitHub}}, 2026{\natexlab{a}}.
+\newblock \doi{10.5281/zenodo.25153698}.
+\newblock URL \url{https://github.com/pvermees/FAIR}.
+
+\bibitem[Vermeesch(2026{\natexlab{b}})]{vermeeschKJ}
+Vermeesch, P.
+\newblock {\texttt{KJ}: a physics-based algorithm for geochronology by
+  LA-ICP-MS}.
+\newblock \emph{Zenodo}, v0.8.2:\penalty0 doi:10.5281/zenodo.19693372, April
+  2026{\natexlab{b}}.
+\newblock URL \url{https://doi.org/10.5281/zenodo.19693372}.
+
+\bibitem[Vermeesch et~al.(2026)Vermeesch, Band, He, Galbraith, and
+  Carter]{vermeesch2026}
+Vermeesch, P., Band, T., He, J., Galbraith, R., and Carter, A.
+\newblock {FAIR fission track analysis with geochron@ home}.
+\newblock \emph{Geochronology}, 8\penalty0 (1):\penalty0 109--118, 2026.
+
+\bibitem[Wiemer et~al.(2018)Wiemer, Schrank, Murphy, Wenham, and
+  Allen]{wiemer2018}
+Wiemer, D., Schrank, C.~E., Murphy, D.~T., Wenham, L., and Allen, C.~M.
+\newblock {Earth's oldest stable crust in the Pilbara Craton formed by cyclic
+  gravitational overturns}.
+\newblock \emph{Nature Geoscience}, 11\penalty0 (5):\penalty0 357--361, 2018.
+
+\bibitem[Wilkinson et~al.(2016)Wilkinson, Dumontier, Aalbersberg, Appleton,
+  Axton, Baak, Blomberg, Boiten, da~Silva~Santos, Bourne,
+  et~al.]{wilkinson2016}
+Wilkinson, M.~D., Dumontier, M., Aalbersberg, I.~J., Appleton, G., Axton, M.,
+  Baak, A., Blomberg, N., Boiten, J.-W., da~Silva~Santos, L.~B., Bourne, P.~E.,
+  et~al.
+\newblock {The FAIR Guiding Principles for scientific data management and
+  stewardship}.
+\newblock \emph{Scientific data}, 3\penalty0 (1):\penalty0 1--9, 2016.
+
+\bibitem[Young et~al.(2002)Young, Galy, and Nagahara]{young2002}
+Young, E.~D., Galy, A., and Nagahara, H.
+\newblock Kinetic and equilibrium mass-dependent isotope fractionation laws in
+  nature and their geochemical and cosmochemical significance.
+\newblock \emph{Geochimica et Cosmochimica Acta}, 66\penalty0 (6):\penalty0
+  1095--1104, 2002.
+
+\bibitem[Zack and Hogmalm(2016)]{zack2016}
+Zack, T. and Hogmalm, K.~J.
+\newblock {Laser ablation Rb/Sr dating by online chemical separation of Rb and
+  Sr in an oxygen-filled reaction cell}.
+\newblock \emph{Chemical Geology}, 437:\penalty0 120--133, 2016.
+
+\end{thebibliography}

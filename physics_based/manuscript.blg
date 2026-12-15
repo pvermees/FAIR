@@ -1,0 +1,46 @@
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: manuscript.aux
+The style file: /home/pvermees/Dropbox/abbrvplainnat.bst.bst
+Database file #1: /home/pvermees/Dropbox/biblio.bib
+You've used 40 entries,
+            2761 wiz_defined-function locations,
+            847 strings with 14118 characters,
+and the built_in function-call counts, 23266 in all, are:
+= -- 2039
+> -- 1736
+< -- 14
++ -- 585
+- -- 543
+* -- 2204
+:= -- 3679
+add.period$ -- 135
+call.type$ -- 40
+change.case$ -- 258
+chr.to.int$ -- 38
+cite$ -- 80
+duplicate$ -- 839
+empty$ -- 1585
+format.name$ -- 599
+if$ -- 4715
+int.to.chr$ -- 3
+int.to.str$ -- 1
+missing$ -- 40
+newline$ -- 223
+num.names$ -- 160
+pop$ -- 511
+preamble$ -- 1
+purify$ -- 258
+quote$ -- 0
+skip$ -- 687
+stack$ -- 0
+substring$ -- 1050
+swap$ -- 59
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 440
+warning$ -- 0
+while$ -- 187
+width$ -- 0
+write$ -- 556
