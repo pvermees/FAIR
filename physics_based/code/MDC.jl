@@ -35,7 +35,7 @@ p1 = Plots.plot([Pm./1000],[Dm],
 Plots.plot!([P./1000],[D],
             seriestype=:scatter,
             markercolor=:black)
-xlabel!(L"P_m(t) (\!\times\!1000 )")
+xlabel!(L"p_m(t) (\!\times\!1000 )")
 ylabel!(L"D_m(t)")
 xm, xM = xlims(p1)
 ym, yM = ylims(p1)
@@ -50,7 +50,7 @@ Plots.plot!([D],[d./1000],
             seriestype=:scatter,
             markercolor=:black)
 xlabel!(L"D_m(t)")
-ylabel!(L"d_m(t) (\!\times\!1000)")
+ylabel!(L"b_m(t) (\!\times\!1000)")
 xm, xM = xlims(p2)
 ym, yM = ylims(p2)
 Plots.annotate!(xm-(xM-xm)/8, yM, text(L"b)", :right, fs), :black)

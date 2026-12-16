@@ -19,7 +19,7 @@ GWA2_isochron <- isochron(GWA2,inverse=TRUE,plot=FALSE)
 GWA1_isochron <- isochron(GWA1,inverse=TRUE,plot=FALSE)
 BP_isochron <- isochron(BP,inverse=TRUE,plot=FALSE,omit=29)
 Pilbara_isochron <- isochron(Pilbara,inverse=TRUE,plot=FALSE)
-Heftjetjern_isochron <- isochron(Heftjetjern,inverse=TRUE,plot=FALSE,omit=3)
+Heftjetjern_isochron <- isochron(Heftjetjern,inverse=TRUE,plot=FALSE)
 
 pdf(file=file.path(script_dir, "/../figures/LuHf.pdf"),width=6,height=5)
 
@@ -46,7 +46,7 @@ scatterplot(GWA2$x,add=TRUE,ellipse.fill=colours[1],box=FALSE)
 scatterplot(GWA1$x,add=TRUE,ellipse.fill=colours[3],box=FALSE)
 scatterplot(BP$x,add=TRUE,ellipse.fill=colours[4],box=FALSE,omit=29)
 scatterplot(Pilbara$x,add=TRUE,ellipse.fill=colours[5],box=FALSE)
-scatterplot(Heftjetjern$x,add=TRUE,ellipse.fill=colours[2],box=FALSE,omit=3)
+scatterplot(Heftjetjern$x,add=TRUE,ellipse.fill=colours[2],box=FALSE)
 
 GWA2_ci <- IsoplotR::ci(x=GWA2_isochron$age[1],sx= GWA2_isochron$age[2])
 # Hogsbo_ci <- IsoplotR::ci(x=Hogsbo_isochron$age[1],sx= Hogsbo_isochron$age[2])

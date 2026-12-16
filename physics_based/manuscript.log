@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.10)  15 DEC 2026 04:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.10)  16 DEC 2026 04:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -577,7 +577,7 @@ Package caption Info: End \AtBeginDocument code.
 [4]
 
 [5]
-Overfull \hbox (12.79938pt too wide) in paragraph at lines 446--454
+Overfull \hbox (12.79938pt too wide) in paragraph at lines 467--475
 []\OT1/cmr/m/n/10 A semitotal-Pb/U isochron con-nects the non-radiogenic $[]$Pb
 /$[]$Pb ra-tio ($\OML/cmm/m/it/10 y[]$\OT1/cmr/m/n/10 ) with a ra-dio-genic $[]
 $U/$[]$Pb,
@@ -594,101 +594,105 @@ $U/$[]$Pb,
 [9]
 
 [10]
-LaTeX Font Info:    Trying to load font information for OML+cmr on input line 9
-60.
+
+[11]
+LaTeX Font Info:    Trying to load font information for OML+cmr on input line 1
+062.
  (/usr/share/texlive/texmf-dist/tex/latex/base/omlcmr.fd
 File: omlcmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OML/cmr/m/n' in size <10> not available
-(Font)              Font shape `OML/cmm/m/it' tried instead on input line 960.
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 1062.
 
 
-[11]
 
 [12]
+
+[13]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 1124.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 1242.
 
 
 
-[13{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-
-[14]
+[14{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 
 [15]
 
-[16] (./manuscript.bbl
+[16]
 
-[17]
-Underfull \hbox (badness 1242) in paragraph at lines 205--213
+[17] (./manuscript.bbl
+
+[18]
+Underfull \hbox (badness 1242) in paragraph at lines 213--221
 []\OT1/cmr/m/n/10 Simpson, A., Glo-rie, S., Gilbert, S., Tam-blyn, R., and Gadd
 , M. G.  LA-ICP-Q-MS/MS Re--
  []
 
 
-Underfull \hbox (badness 1824) in paragraph at lines 205--213
+Underfull \hbox (badness 1824) in paragraph at lines 213--221
 \OT1/cmr/m/n/10 Os geochronol-ogy: A com-par-i-son of N$[]$O and CH$[]$ re-ac-t
 ion gases.  \OT1/cmr/m/it/10 Chem-i-cal Ge-ol-ogy\OT1/cmr/m/n/10 , 670:
  []
 
 
-Underfull \hbox (badness 2573) in paragraph at lines 205--213
+Underfull \hbox (badness 2573) in paragraph at lines 213--221
 \OT1/cmr/m/n/10 122384, 2024.  ISSN 0009-2541.  doi: https://doi.org/10.1016/j.
 chemgeo.2024.122384.  URL
  []
 
 
 
-[18])
-<figures/MDC.pdf, id=77, 702.625pt x 451.6875pt>
+[19])
+<figures/MDC.pdf, id=83, 702.625pt x 451.6875pt>
 File: figures/MDC.pdf Graphic file (type pdf)
 <use figures/MDC.pdf>
-Package pdftex.def Info: figures/MDC.pdf  used on input line 1359.
+Package pdftex.def Info: figures/MDC.pdf  used on input line 1490.
 (pdftex.def)             Requested size: 469.75502pt x 301.99496pt.
-<figures/WC1.pdf, id=78, 803.0pt x 351.3125pt>
+
+
+[20]
+<figures/WC1.pdf, id=87, 803.0pt x 351.3125pt>
 File: figures/WC1.pdf Graphic file (type pdf)
 <use figures/WC1.pdf>
-Package pdftex.def Info: figures/WC1.pdf  used on input line 1377.
+Package pdftex.def Info: figures/WC1.pdf  used on input line 1508.
 (pdftex.def)             Requested size: 469.75502pt x 205.52501pt.
-<figures/ReOs.pdf, id=79, 702.625pt x 401.5pt>
-File: figures/ReOs.pdf Graphic file (type pdf)
-<use figures/ReOs.pdf>
-Package pdftex.def Info: figures/ReOs.pdf  used on input line 1389.
-(pdftex.def)             Requested size: 469.75502pt x 268.43997pt.
-<figures/Neptune.pdf, id=80, 702.625pt x 401.5pt>
+<figures/ReOs_edited.pdf, id=88, 665.48625pt x 350.30875pt>
+File: figures/ReOs_edited.pdf Graphic file (type pdf)
+<use figures/ReOs_edited.pdf>
+Package pdftex.def Info: figures/ReOs_edited.pdf  used on input line 1520.
+(pdftex.def)             Requested size: 469.75502pt x 247.27773pt.
+<figures/Neptune.pdf, id=89, 702.625pt x 401.5pt>
 File: figures/Neptune.pdf Graphic file (type pdf)
 <use figures/Neptune.pdf>
-Package pdftex.def Info: figures/Neptune.pdf  used on input line 1405.
+Package pdftex.def Info: figures/Neptune.pdf  used on input line 1539.
 (pdftex.def)             Requested size: 469.75502pt x 268.43997pt.
-<figures/internochron.pdf, id=81, 752.8125pt x 451.6875pt>
+<figures/internochron.pdf, id=90, 752.8125pt x 451.6875pt>
 File: figures/internochron.pdf Graphic file (type pdf)
 <use figures/internochron.pdf>
-Package pdftex.def Info: figures/internochron.pdf  used on input line 1420.
+Package pdftex.def Info: figures/internochron.pdf  used on input line 1554.
 (pdftex.def)             Requested size: 469.75502pt x 281.86288pt.
-<figures/LuHf.pdf, id=82, 433.62pt x 361.35pt>
+<figures/LuHf.pdf, id=91, 433.62pt x 361.35pt>
 File: figures/LuHf.pdf Graphic file (type pdf)
 <use figures/LuHf.pdf>
-Package pdftex.def Info: figures/LuHf.pdf  used on input line 1434.
+Package pdftex.def Info: figures/LuHf.pdf  used on input line 1568.
 (pdftex.def)             Requested size: 328.82707pt x 274.03337pt.
-<figures/pooled_internochrons.pdf, id=83, 803.0pt x 401.5pt>
+<figures/pooled_internochrons.pdf, id=92, 803.0pt x 401.5pt>
 File: figures/pooled_internochrons.pdf Graphic file (type pdf)
 <use figures/pooled_internochrons.pdf>
 Package pdftex.def Info: figures/pooled_internochrons.pdf  used on input line 1
-441.
+576.
 (pdftex.def)             Requested size: 469.75502pt x 234.88573pt.
 
 
-[19]
+[21 <./figures/MDC.pdf>]
 
-[20 <./figures/MDC.pdf>]
+[22 <./figures/WC1.pdf> <./figures/ReOs_edited.pdf>]
 
-[21 <./figures/WC1.pdf> <./figures/ReOs.pdf>]
+[23 <./figures/Neptune.pdf>]
 
-[22 <./figures/Neptune.pdf>]
+[24 <./figures/internochron.pdf>]
 
-[23 <./figures/internochron.pdf>]
-
-[24 <./figures/LuHf.pdf> <./figures/pooled_internochrons.pdf>]
+[25 <./figures/LuHf.pdf> <./figures/pooled_internochrons.pdf>]
 (./manuscript.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
@@ -696,34 +700,36 @@ L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5381 strings out of 473197
- 89904 string characters out of 5718604
- 481737 words of memory out of 5000000
- 28604 multiletter control sequences out of 15000+600000
+ 5395 strings out of 473197
+ 90265 string characters out of 5718604
+ 480934 words of memory out of 5000000
+ 28618 multiletter control sequences out of 15000+600000
  566696 words of font info for 63 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,9n,65p,1003b,385s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,919b,383s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
-cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
-0.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/s
-hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/public/cbfonts/grmn1000.pfb></usr/share/texmf/fonts/type1/publ
-ic/cm-super/sfrm1000.pfb>
-Output written on manuscript.pdf (24 pages, 1221074 bytes).
+mf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/cbfonts/grmn1000.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb
+></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on manuscript.pdf (25 pages, 2076546 bytes).
 PDF statistics:
- 195 PDF objects out of 1000 (max. 8388607)
- 123 compressed objects within 2 object streams
+ 5669 PDF objects out of 6186 (max. 8388607)
+ 3749 compressed objects within 38 object streams
  0 named destinations out of 1000 (max. 500000)
  36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

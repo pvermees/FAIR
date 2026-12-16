@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: manuscript.aux
 The style file: /home/pvermees/Dropbox/abbrvplainnat.bst.bst
 Database file #1: /home/pvermees/Dropbox/biblio.bib
-You've used 40 entries,
+You've used 44 entries,
             2761 wiz_defined-function locations,
-            847 strings with 14118 characters,
-and the built_in function-call counts, 23266 in all, are:
-= -- 2039
-> -- 1736
-< -- 14
-+ -- 585
-- -- 543
-* -- 2204
-:= -- 3679
-add.period$ -- 135
-call.type$ -- 40
-change.case$ -- 258
-chr.to.int$ -- 38
-cite$ -- 80
-duplicate$ -- 839
-empty$ -- 1585
-format.name$ -- 599
-if$ -- 4715
+            870 strings with 14729 characters,
+and the built_in function-call counts, 25003 in all, are:
+= -- 2200
+> -- 1823
+< -- 17
++ -- 616
+- -- 570
+* -- 2343
+:= -- 3954
+add.period$ -- 148
+call.type$ -- 44
+change.case$ -- 275
+chr.to.int$ -- 42
+cite$ -- 88
+duplicate$ -- 919
+empty$ -- 1731
+format.name$ -- 630
+if$ -- 5071
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 40
-newline$ -- 223
-num.names$ -- 160
-pop$ -- 511
+missing$ -- 44
+newline$ -- 244
+num.names$ -- 176
+pop$ -- 547
 preamble$ -- 1
-purify$ -- 258
+purify$ -- 275
 quote$ -- 0
-skip$ -- 687
+skip$ -- 745
 stack$ -- 0
-substring$ -- 1050
-swap$ -- 59
+substring$ -- 1133
+swap$ -- 63
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 440
+type$ -- 484
 warning$ -- 0
-while$ -- 187
+while$ -- 205
 width$ -- 0
-write$ -- 556
+write$ -- 610

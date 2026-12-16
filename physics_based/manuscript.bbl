@@ -1,4 +1,4 @@
-\begin{thebibliography}{40}
+\begin{thebibliography}{44}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -167,6 +167,14 @@ Redaa, A., Farka{\v{s}}, J., Gilbert, S., Collins, A.~S., Wade, B., L{\"o}hr,
 \newblock \emph{Journal of Analytical Atomic Spectrometry}, 36\penalty0
   (2):\penalty0 322--344, 2021.
 
+\bibitem[Renne et~al.(1998)Renne, Swisher, Deino, Karner, Owens, and
+  DePaolo]{renne1998}
+Renne, P.~R., Swisher, C.~C., Deino, A.~L., Karner, D.~B., Owens, T.~L., and
+  DePaolo, D.~J.
+\newblock {Intercalibration of standards, absolute ages and uncertainties in
+  $^{40}$Ar/$^{39}$Ar dating}.
+\newblock \emph{Chemical Geology}, 145\penalty0 (1):\penalty0 117--152, 1998.
+
 \bibitem[Ribeiro et~al.(2024)Ribeiro, Kirkland, Smit, Musiyachenko, Korhonen,
   Evans, Rankenburg, McDonald, Glorie, Gilbert, et~al.]{ribeiro2024}
 Ribeiro, B.~V., Kirkland, C.~L., Smit, M., Musiyachenko, K., Korhonen, F.~J.,
@@ -258,11 +266,23 @@ Vermeesch, P.
 \newblock \emph{Geoscience Frontiers}, 9:\penalty0 1479--1493, 2018.
 \newblock \doi{10.1016/j.gsf.2018.04.001}.
 
+\bibitem[Vermeesch(2015)]{vermeesch2015b}
+Vermeesch, P.
+\newblock {Revised error propagation of $^{40}$Ar/$^{39}$Ar data, including
+  covariances}.
+\newblock \emph{Geochimica et Cosmochimica Acta}, 171:\penalty0 325--337, 2015.
+
 \bibitem[Vermeesch(2022)]{vermeesch2022}
 Vermeesch, P.
 \newblock {An algorithm for U--Pb geochronology by secondary ion mass
   spectrometry}.
 \newblock \emph{Geochronology}, 4\penalty0 (2):\penalty0 561--576, 2022.
+
+\bibitem[Vermeesch(2025)]{vermeesch2025c}
+Vermeesch, P.
+\newblock {High MSWDs are not the problem, low ones are}.
+\newblock \emph{Natl. Sci. Rev}, 10, 2025.
+\newblock \doi{10.1093/nsr/nwaf036}.
 
 \bibitem[Vermeesch(2026{\natexlab{a}})]{vermeeschFAIRv2}
 Vermeesch, P.
@@ -284,6 +304,13 @@ Vermeesch, P.
 Vermeesch, P., Band, T., He, J., Galbraith, R., and Carter, A.
 \newblock {FAIR fission track analysis with geochron@ home}.
 \newblock \emph{Geochronology}, 8\penalty0 (1):\penalty0 109--118, 2026.
+
+\bibitem[Von~Neumann(1941)]{vonNeumann1941}
+Von~Neumann, J.
+\newblock Distribution of the ratio of the mean square successive difference to
+  the variance.
+\newblock \emph{The Annals of Mathematical Statistics}, 12\penalty0
+  (4):\penalty0 367--395, 1941.
 
 \bibitem[Wiemer et~al.(2018)Wiemer, Schrank, Murphy, Wenham, and
   Allen]{wiemer2018}
