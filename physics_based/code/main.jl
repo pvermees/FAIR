@@ -1,4 +1,4 @@
-using KJ, Plots, Measures, LaTeXStrings, Infiltrator, Statistics, LinearAlgebra
+using KJ, Plots, Measures, LaTeXStrings, Statistics, LinearAlgebra
 
 default(;fontfamily="Computer modern",label="")
 scalefontsizes(1.0)
