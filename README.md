@@ -1,16 +1,21 @@
 # FAIR data workflows for geochronology
 
 This repository groups raw mass spectrometer data and scripts for
-fully FAIR (Findable, Accessible, Interoperable and Reproducible)
+fully FAIR (Findable, Accessible, Interoperable and Reusable)
 geochronology.
 
 ## Contents
 
-1. [`Hu25`](Hu25): apatite U-Pb data for "Prolonged evolution of an
-intra-oceanic island arc: The ~60 Myr record of Central Cuba" by Hu et
-al. (in press)
+1. ["Carbonate <sup>206</sup>Pb/<sup>238</sup>U problems and potential <sup>207</sup>Pb/<sup>235</sup>U fixes"](carbonatePbUproblems) by Vermeesch, P., McLean, N., Vaks, A., Golan, T., Breitenbach, S.F.M and Parrish, R. (2025) *Geochronology* 7, 459-473, doi:10.5194/gchron-7-459-2025.
 
-2. [`Azizi26`](Azizi26): apatite U-Pb data for "Apatite U-Pb
-Geochronology of Quartz Monzodiorite in the Moroccan Central Massif
-(Ighir Amellal-Tanna Izem Area): Implications for Pb-Zn-Cu and Sb
-Mineralization." by Azizi et al. (in review)
+2. ["FAIR fission track analysis with geochron@home"](geochron@home) by Vermeesch, P., Band, T., He, J., Carter, A. and Galbraith, R. (2026) *Geochronology*, 8, 1, 109-118, doi::10.5194/gchron-8-109-2026.
+
+3. ["Too good to be true: underdispersion in geochronology"](underdispersion) by Vermeesch, P. (2026) *Geochronology*, 8, 723-739, doi: 10.5194/gchron-8-723-2026.
+
+4. ["Apatite U-Pb geochronology and geochemistry of the Ighir Amellal-Tanna Izem monzogabbro (Moroccan Meseta): Implications for early Variscan magmatism"](El_Haouiti_26): by El Haouiti et al. (2026) *Journal of African Earth Sciences* 28:106378.
+
+5. ["Prolonged evolution of an intra-oceanic island arc: The ~60 Myr record of Central Cuba"](Hu_26) by H. Hu et al., *GSA Bulletin* (in press) 
+
+6. ["Unmixing detrital age distributions: a direct solution"](unmix) by Vermeesch, P. (2026) *G-cubed* (in review).
+
+7. ["Statistical chronometry of meteorites revisited"](statistical_chronometry) by Vermeesch, P. and Desch, S. (2026) *Advances in Geochemistry and Cosmochemistry* (submitted).
